@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Camera, FlipHorizontal, Video, VideoOff, Download, Loader2 } from "lucide-react";
+import { Camera, FlipHorizontal, Video, VideoOff, Download, Loader2, Upload } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -49,7 +49,7 @@ const filters: FilterPreset[] = [
     { name: "Canon EOS 300D", year: 2003, style: "saturate(1.15) contrast(1.05) sepia(0.05)", description: "First affordable consumer DSLR. Warm, pleasing tones that became a hallmark." },
     // Smartphone Camera Revolution (2007 – 2015)
     { name: "iPhone (1st Gen)", year: 2007, style: "saturate(1.1) contrast(1.05) brightness(1.02)", description: "The start of the revolution (2 MP). Simple, surprisingly good color for its size." },
-    { name: "Nokia 808 PureView", year: 2012, style: "saturate(1.2) contrast(1.1) sharpen(0.1)", description: "Legendary 41MP sensor. Incredibly sharp and detailed with rich colors." },
+    { name: "Nokia 808 PureView", year: 2012, style: "saturate(1.2) contrast(1.1) filter(sharpen(0.1))", description: "Legendary 41MP sensor. Incredibly sharp and detailed with rich colors." },
     { name: "iPhone 6s", year: 2015, style: "saturate(1.05) contrast(1.02)", description: "12MP sensor and 4K video. Balanced, true-to-life colors that set a new standard." },
     // AI & Multi-Camera Era (2016 – 2025)
     { name: "Google Pixel", year: 2016, style: "contrast(1.1) saturate(1.15) brightness(1.05)", description: "AI-based HDR+. Punchy contrast, deep shadows, and vibrant colors." },
@@ -123,7 +123,7 @@ export default function CameraView() {
   
   const downloadFile = (blob: Blob, fileType: "photo" | "video") => {
     const extension = fileType === "photo" ? "png" : "webm";
-    const fileName = `RetroCam_${activeFilter.name.toLowerCase()}_${Date.now()}.${extension}`;
+    const fileName = `RetroCam_${activeFilter.name.replace(/\s+/g, '-')}_${Date.now()}.${extension}`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -306,6 +306,24 @@ export default function CameraView() {
                     </Button>
                 </TooltipTrigger>
                 <TooltipContent><p>{isRecording ? "Stop Recording" : "Start Recording"}</p></TooltipContent>
+            </Tooltip>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="outline" size="icon" disabled>
+                        <Download />
+                        <span className="sr-only">Download Media</span>
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent><p>Download Media</p></TooltipContent>
+            </Tooltip>
+             <Tooltip>
+                <TooltipTrigger asChild>
+                    <Button variant="outline" size="icon" onClick={() => toast({ title: "Coming Soon!", description: "This feature is under development." })}>
+                        <Upload />
+                        <span className="sr-only">Import Media</span>
+                    </Button>
+                </TooltipTrigger>
+                <TooltipContent><p>Import Media</p></TooltipContent>
             </Tooltip>
             </div>
         </CardFooter>
