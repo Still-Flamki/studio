@@ -24,12 +24,16 @@ type FilterPreset = {
 };
 
 const filters: FilterPreset[] = [
-  { name: "1984", style: "sepia(0.8) contrast(1.3) saturate(1.2)" },
-  { name: "Golden", style: "sepia(0.3) contrast(1.1) brightness(1.1) saturate(1.4)" },
-  { name: "Noir", style: "grayscale(1) contrast(1.2)" },
-  { name: "Dreamy", style: "saturate(1.5) contrast(1.1) blur(0.5px)" },
-  { name: "None", style: "none" },
+    { name: "Kodak No. 1 (1888)", style: "sepia(0.4) contrast(1.1) brightness(1.05) saturate(1.1)" },
+    { name: "Leica I (1925)", style: "grayscale(1) contrast(1.3) brightness(1.1)" },
+    { name: "Polaroid 95 (1948)", style: "brightness(1.15) contrast(0.85) sepia(0.35)" },
+    { name: "Nikon F (1959)", style: "saturate(1.3) contrast(1.1) brightness(1.0)" },
+    { name: "Canon AE-1 (1976)", style: "sepia(0.25) saturate(1.2) contrast(1.05)" },
+    { name: "Lomo LC-A (1984)", style: "saturate(1.5) contrast(1.2) brightness(0.9) hue-rotate(-5deg)" },
+    { name: "Fuji DL-Super (1987)", style: "contrast(1.1) brightness(1.0) saturate(1.2) hue-rotate(10deg)" },
+    { name: "Original (None)", style: "none" },
 ];
+
 
 export default function CameraView() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
