@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Camera, FlipHorizontal, Video, VideoOff, Download, Loader2, Upload } from "lucide-react";
+import { Camera, FlipHorizontal, Video, VideoOff, Download, Loader2, Upload, Code } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
 
 type FilterPreset = {
   name: string;
@@ -267,9 +268,17 @@ export default function CameraView() {
           {isRecording && <div className="absolute top-4 left-4 h-4 w-4 rounded-full bg-red-500 animate-pulse"></div>}
         </CardContent>
         <CardHeader className="p-4 bg-card/50">
-          <div className="text-center">
+          <div className="text-center space-y-2">
             <CardTitle className="font-headline tracking-wider">{activeFilter.name} ({activeFilter.year})</CardTitle>
-            <p className="text-sm text-muted-foreground mt-1">{activeFilter.description}</p>
+            <p className="text-sm text-muted-foreground max-w-xl mx-auto">{activeFilter.description}</p>
+            {activeFilter.style !== 'none' && (
+              <div className="flex justify-center items-center gap-2 pt-2">
+                <Code className="h-4 w-4 text-primary"/>
+                <Badge variant="outline" className="font-code text-xs tracking-tighter">
+                  filter: {activeFilter.style}
+                </Badge>
+              </div>
+            )}
           </div>
         </CardHeader>
         <Separator />
