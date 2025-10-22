@@ -40,7 +40,7 @@ const filters: FilterPreset[] = [
     { name: "Kodak Box Camera", year: 1888, style: "sepia(0.6) contrast(1.2) brightness(0.9) saturate(1.1) blur(0.1px)", description: "First consumer camera. Soft focus, warm sepia, and classic grain." },
     { name: "Ur-Leica Prototype", year: 1913, style: "grayscale(1) contrast(1.5) brightness(1.1)", description: "Birth of 35mm. Sharp, high-contrast black and white for street photography." },
     { name: "Polaroid Model 95", year: 1948, style: "brightness(1.2) contrast(0.85) sepia(0.25) saturate(1.2) hue-rotate(-5deg)", description: "First instant camera. Faded highlights, soft colors, and a nostalgic feel." },
-    { name: "Kodak Digital Prototype", year: 1975, style: "saturate(0.7) contrast(1.1) brightness(0.95) blur(0.5px)", description: "The first digital camera (0.01 MP). Muted colors and a soft, pixelated look." },
+    { name: "Kodak Prototype Digital", year: 1975, style: "saturate(0.7) contrast(1.1) brightness(0.95) blur(0.5px)", description: "The first digital camera (0.01 MP). Muted colors and a soft, pixelated look." },
     // Digital Camera Revolution (1990s – 2000s)
     { name: "Kodak DCS 100", year: 1991, style: "saturate(1.2) contrast(1.1) brightness(1.05)", description: "First commercial DSLR (1.3 MP). Sharp, with slightly punchy, early digital colors." },
     { name: "Apple QuickTake 100", year: 1994, style: "saturate(0.8) contrast(0.9) brightness(1.1)", description: "Early consumer digital. Low saturation and a distinctly 'digital' softness." },
@@ -240,6 +240,15 @@ export default function CameraView() {
             muted
             autoPlay
           />
+          <div 
+            className="absolute inset-0 pointer-events-none"
+            style={{
+                backgroundImage: 'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAFVBMVEUaGhohISElJSUmJiYnJycoKCgqKipoKCpEAAAAB3RSTlMAAQYfJytXLpqeAAAAKUlEQVQ4y2NABgE/wYgF5wBGIgYNYGj4/w8MCs4AFWIg41YYQgAAlMk93Ffo5ZEAAAAASUVORK5CYII=)',
+                backgroundRepeat: 'repeat',
+                opacity: 0.1,
+                mixBlendMode: 'overlay'
+            }}>
+          </div>
           {isLoading && (
             <div className="absolute inset-0 bg-background/80 flex flex-col items-center justify-center">
               <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -331,3 +340,5 @@ export default function CameraView() {
     </TooltipProvider>
   );
 }
+
+    
