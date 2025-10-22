@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import Link from 'next/link';
 
 const APP_NAME = "RetroCam";
-const APP_DESCRIPTION = "A Next.js-based vintage camera app.";
+const APP_DESCRIPTION = "Shoot like it’s 1999.";
 
 export const metadata: Metadata = {
   applicationName: APP_NAME,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#26212B",
+  themeColor: "#0E0E0E",
 };
 
 
@@ -39,7 +39,7 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Literata:opsz@7..72&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       </head>
       <body className="font-body antialiased">

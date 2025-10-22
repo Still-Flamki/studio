@@ -8,7 +8,7 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center p-4 sm:p-8">
       <div className="w-full max-w-4xl mx-auto">
         <header className="flex justify-between items-center mb-4 sm:mb-6">
-          <h1 className="text-3xl sm:text-4xl font-headline font-bold text-foreground">
+          <h1 className="text-4xl sm:text-5xl font-headline font-bold text-foreground tracking-wider">
             RetroCam
           </h1>
           <Button variant="ghost" size="icon" asChild>
@@ -19,7 +19,8 @@ export default function Home() {
         </header>
         <CameraView />
         <footer className="text-center mt-6 text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} RetroCam. All Rights Reserved.</p>
+          <p>Shoot like it’s 1999.</p>
+          <p className="text-xs opacity-75">&copy; {new Date().getFullYear()} RetroCam. All Rights Reserved.</p>
         </footer>
       </div>
     </main>

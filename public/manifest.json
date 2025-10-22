@@ -1,24 +1,20 @@
 {
   "name": "RetroCam",
   "short_name": "RetroCam",
-  "description": "A Next.js-based vintage camera app that works in the browser on mobile & desktop.",
-  "start_url": "/",
+  "theme_color": "#0E0E0E",
+  "background_color": "#0E0E0E",
   "display": "standalone",
-  "background_color": "#26212B",
-  "theme_color": "#26212B",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
   "icons": [
     {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    },
-    {
-      "src": "/icon-192.png",
+      "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
