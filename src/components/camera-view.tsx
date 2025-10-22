@@ -34,15 +34,30 @@ type FilterPreset = {
 };
 
 const filters: FilterPreset[] = [
-    { name: "Original", year: 2024, style: "none", description: "Clean, unfiltered, modern." },
-    { name: "Kodak No. 1", year: 1888, style: "sepia(0.7) contrast(1.2) brightness(0.9) saturate(1.2) blur(0.2px)", description: "Heavy sepia, high contrast, and a slight blur for a true vintage feel." },
-    { name: "Leica I", year: 1925, style: "grayscale(1) contrast(1.6) brightness(1.1)", description: "Sharp, high-contrast black and white, capturing the essence of early street photography." },
-    { name: "Polaroid 95", year: 1948, style: "brightness(1.15) contrast(0.9) sepia(0.35) saturate(1.1) hue-rotate(-10deg)", description: "Washed-out highlights, soft contrast, and a distinct cool-blue tint in the shadows." },
-    { name: "Nikon F", year: 1959, style: "saturate(1.4) contrast(1.15) brightness(1.05) sepia(0.1)", description: "Vivid, film-like saturation with crisp contrast, a hallmark of professional 35mm film." },
-    { name: "Canon AE-1", year: 1976, style: "sepia(0.15) saturate(1.25) contrast(1.1) brightness(1.05) hue-rotate(-5deg)", description: "A gentle warm tone with rich colors, perfect for capturing that classic 70s vibe." },
-    { name: "Lomo LC-A", year: 1984, style: "saturate(1.6) contrast(1.3) brightness(0.9) hue-rotate(-5deg)", description: "Super-saturated colors, high contrast, and vignetting for that iconic lo-fi look." },
-    { name: "Fuji DL-Super", year: 1987, style: "contrast(1.15) brightness(1.0) saturate(1.3) hue-rotate(10deg)", description: "Cooler tones with a signature green-cyan tint, especially in the highlights." },
-    { name: "Cine 90s", year: 1995, style: "contrast(1.2) saturate(1.1) sepia(0.1) brightness(0.95)", description: "Moody contrast and slightly desaturated warm tones, like a 90s cinematic film." },
+    { name: "Original", year: new Date().getFullYear(), style: "none", description: "Your modern camera's clean, unfiltered output." },
+    // Early Film Era (1839 – 1990s)
+    { name: "Daguerreotype", year: 1839, style: "sepia(1) contrast(1.4) brightness(0.8) grayscale(0.5)", description: "First photographic process. Metallic, high-contrast, and ghostly." },
+    { name: "Kodak Box Camera", year: 1888, style: "sepia(0.6) contrast(1.2) brightness(0.9) saturate(1.1) blur(0.1px)", description: "First consumer camera. Soft focus, warm sepia, and classic grain." },
+    { name: "Ur-Leica Prototype", year: 1913, style: "grayscale(1) contrast(1.5) brightness(1.1)", description: "Birth of 35mm. Sharp, high-contrast black and white for street photography." },
+    { name: "Polaroid Model 95", year: 1948, style: "brightness(1.2) contrast(0.85) sepia(0.25) saturate(1.2) hue-rotate(-5deg)", description: "First instant camera. Faded highlights, soft colors, and a nostalgic feel." },
+    { name: "Kodak Digital Prototype", year: 1975, style: "saturate(0.7) contrast(1.1) brightness(0.95) blur(0.5px)", description: "The first digital camera (0.01 MP). Muted colors and a soft, pixelated look." },
+    // Digital Camera Revolution (1990s – 2000s)
+    { name: "Kodak DCS 100", year: 1991, style: "saturate(1.2) contrast(1.1) brightness(1.05)", description: "First commercial DSLR (1.3 MP). Sharp, with slightly punchy, early digital colors." },
+    { name: "Apple QuickTake 100", year: 1994, style: "saturate(0.8) contrast(0.9) brightness(1.1)", description: "Early consumer digital. Low saturation and a distinctly 'digital' softness." },
+    { name: "Nikon D1", year: 1999, style: "saturate(1.1) contrast(1.2) brightness(1.0)", description: "Pro DSLR (2.7 MP). Crisp, clean, with professional color rendition for its time." },
+    { name: "Sharp J-SH04", year: 2000, style: "saturate(0.6) contrast(1.3) brightness(0.9) blur(0.8px) hue-rotate(5deg)", description: "First camera phone (0.1 MP). Highly pixelated, low-fi, with color shifts." },
+    { name: "Canon EOS 300D", year: 2003, style: "saturate(1.15) contrast(1.05) sepia(0.05)", description: "First affordable consumer DSLR. Warm, pleasing tones that became a hallmark." },
+    // Smartphone Camera Revolution (2007 – 2015)
+    { name: "iPhone (1st Gen)", year: 2007, style: "saturate(1.1) contrast(1.05) brightness(1.02)", description: "The start of the revolution (2 MP). Simple, surprisingly good color for its size." },
+    { name: "Nokia 808 PureView", year: 2012, style: "saturate(1.2) contrast(1.1) sharpen(0.1)", description: "Legendary 41MP sensor. Incredibly sharp and detailed with rich colors." },
+    { name: "iPhone 6s", year: 2015, style: "saturate(1.05) contrast(1.02)", description: "12MP sensor and 4K video. Balanced, true-to-life colors that set a new standard." },
+    // AI & Multi-Camera Era (2016 – 2025)
+    { name: "Google Pixel", year: 2016, style: "contrast(1.1) saturate(1.15) brightness(1.05)", description: "AI-based HDR+. Punchy contrast, deep shadows, and vibrant colors." },
+    { name: "iPhone X", year: 2017, style: "contrast(1.05) saturate(1.05)", description: "Portrait Mode. Natural-looking shots with subtle background blur simulation." },
+    { name: "Huawei P20 Pro", year: 2018, style: "brightness(1.1) saturate(1.2) contrast(1.05)", description: "Night Mode. Bright, clear night shots with impressive color retention." },
+    { name: "iPhone 12 Pro", year: 2020, style: "saturate(1.02) contrast(1.02)", description: "ProRAW. Flat, editable profile with maximum dynamic range for pro editing." },
+    { name: "Pixel 6 Pro", year: 2021, style: "contrast(1.1) saturate(1.1)", description: "Tensor chip AI. Enhanced detail, accurate skin tones, and motion capture." },
+    { name: "iPhone 15 Pro Max", year: 2023, style: "none", description: "48MP sensor and 5x zoom. Extremely sharp, natural, and versatile imaging." },
 ];
 
 
