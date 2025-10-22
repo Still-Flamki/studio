@@ -31,7 +31,7 @@ type FilterPreset = {
   name: string;
   year: number;
   style: string;
-  description: string;
+  description:string;
 };
 
 const filters: FilterPreset[] = [
@@ -244,9 +244,9 @@ export default function CameraView() {
           <div 
             className="absolute inset-0 pointer-events-none"
             style={{
-                backgroundImage: 'url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAFVBMVEUaGhohISElJSUmJiYnJycoKCgqKipoKCpEAAAAB3RSTlMAAQYfJytXLpqeAAAAKUlEQVQ4y2NABgE/wYgF5wBGIgYNYGj4/w8MCs4AFWIg41YYQgAAlMk93Ffo5ZEAAAAASUVORK5CYII=)',
+                backgroundImage: 'url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIj48ZmlsdGVyIGlkPSJub2lzZSI+PGZlVHVyYnVsZW5jZSB0eXBlPSJmcmFjdGFsTm9pc2UiIGJhc2VGUmVxdWVuY3k9IjAuNiIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSI1MDAiIGhlaWdodD0iNTAwIiBmaWx0ZXI9InVybCgjam5vaXNlKSIgb3BhY2l0eT0iMC4xNSIvPjwvc3ZnPg==)',
                 backgroundRepeat: 'repeat',
-                opacity: 0.1,
+                animation: 'grain 0.5s steps(1) infinite',
                 mixBlendMode: 'overlay'
             }}>
           </div>
@@ -349,5 +349,3 @@ export default function CameraView() {
     </TooltipProvider>
   );
 }
-
-    
