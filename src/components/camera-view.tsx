@@ -297,7 +297,7 @@ export default function CameraView() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap justify-center">
             <Tooltip>
                 <TooltipTrigger asChild>
                     <Button variant="outline" size="icon" onClick={() => setFacing(f => (f === "user" ? "environment" : "user"))} disabled={isLoading || isRecording}>
