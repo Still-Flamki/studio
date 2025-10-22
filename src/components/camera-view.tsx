@@ -17,21 +17,32 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator";
 
 type FilterPreset = {
   name: string;
+  year: number;
   style: string;
+  description: string;
 };
 
 const filters: FilterPreset[] = [
-    { name: "Kodak No. 1 (1888)", style: "sepia(0.4) contrast(1.1) brightness(1.05) saturate(1.1)" },
-    { name: "Leica I (1925)", style: "grayscale(1) contrast(1.3) brightness(1.1)" },
-    { name: "Polaroid 95 (1948)", style: "brightness(1.15) contrast(0.85) sepia(0.35)" },
-    { name: "Nikon F (1959)", style: "saturate(1.3) contrast(1.1) brightness(1.0)" },
-    { name: "Canon AE-1 (1976)", style: "sepia(0.25) saturate(1.2) contrast(1.05)" },
-    { name: "Lomo LC-A (1984)", style: "saturate(1.5) contrast(1.2) brightness(0.9) hue-rotate(-5deg)" },
-    { name: "Fuji DL-Super (1987)", style: "contrast(1.1) brightness(1.0) saturate(1.2) hue-rotate(10deg)" },
-    { name: "Original (None)", style: "none" },
+    { name: "Original", year: 2024, style: "none", description: "Clean, unfiltered, modern." },
+    { name: "Kodak No. 1", year: 1888, style: "sepia(0.7) contrast(1.2) brightness(0.9) saturate(1.2) blur(0.2px)", description: "Heavy sepia, high contrast, and a slight blur for a true vintage feel." },
+    { name: "Leica I", year: 1925, style: "grayscale(1) contrast(1.6) brightness(1.1)", description: "Sharp, high-contrast black and white, capturing the essence of early street photography." },
+    { name: "Polaroid 95", year: 1948, style: "brightness(1.15) contrast(0.9) sepia(0.35) saturate(1.1) hue-rotate(-10deg)", description: "Washed-out highlights, soft contrast, and a distinct cool-blue tint in the shadows." },
+    { name: "Nikon F", year: 1959, style: "saturate(1.4) contrast(1.15) brightness(1.05) sepia(0.1)", description: "Vivid, film-like saturation with crisp contrast, a hallmark of professional 35mm film." },
+    { name: "Canon AE-1", year: 1976, style: "sepia(0.15) saturate(1.25) contrast(1.1) brightness(1.05) hue-rotate(-5deg)", description: "A gentle warm tone with rich colors, perfect for capturing that classic 70s vibe." },
+    { name: "Lomo LC-A", year: 1984, style: "saturate(1.6) contrast(1.3) brightness(0.9) hue-rotate(-5deg)", description: "Super-saturated colors, high contrast, and vignetting for that iconic lo-fi look." },
+    { name: "Fuji DL-Super", year: 1987, style: "contrast(1.15) brightness(1.0) saturate(1.3) hue-rotate(10deg)", description: "Cooler tones with a signature green-cyan tint, especially in the highlights." },
+    { name: "Cine 90s", year: 1995, style: "contrast(1.2) saturate(1.1) sepia(0.1) brightness(0.95)", description: "Moody contrast and slightly desaturated warm tones, like a 90s cinematic film." },
 ];
 
 
@@ -194,6 +205,14 @@ export default function CameraView() {
     setIsRecording(false);
   };
 
+  const handleFilterChange = (filterName: string) => {
+    const newFilter = filters.find(f => f.name === filterName);
+    if (newFilter) {
+      setActiveFilter(newFilter);
+    }
+  };
+
+
   return (
     <TooltipProvider>
       <Card className="w-full overflow-hidden shadow-2xl bg-card/80 backdrop-blur-sm border-primary/20">
@@ -223,20 +242,27 @@ export default function CameraView() {
           <canvas ref={canvasRef} className="hidden" />
           {isRecording && <div className="absolute top-4 left-4 h-4 w-4 rounded-full bg-red-500 animate-pulse"></div>}
         </CardContent>
+        <CardHeader className="p-4 bg-card/50">
+          <div className="text-center">
+            <CardTitle className="font-headline tracking-wider">{activeFilter.name} ({activeFilter.year})</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">{activeFilter.description}</p>
+          </div>
+        </CardHeader>
+        <Separator />
         <CardFooter className="flex flex-col sm:flex-row items-center justify-between p-4 gap-4 bg-card/50">
-            <div className="flex-1 w-full sm:w-auto overflow-x-auto pb-2">
-                <div className="flex gap-2 w-max">
-                {filters.map((f) => (
-                    <Button
-                    key={f.name}
-                    variant={activeFilter.name === f.name ? "default" : "secondary"}
-                    onClick={() => setActiveFilter(f)}
-                    className="font-headline"
-                    >
-                    {f.name}
-                    </Button>
-                ))}
-                </div>
+            <div className="w-full sm:w-auto sm:flex-1">
+              <Select onValueChange={handleFilterChange} defaultValue={activeFilter.name}>
+                <SelectTrigger className="w-full font-headline tracking-wider">
+                  <SelectValue placeholder="Select a camera style" />
+                </SelectTrigger>
+                <SelectContent>
+                  {filters.map((f) => (
+                    <SelectItem key={f.name} value={f.name}>
+                      {f.name} ({f.year})
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
             <div className="flex items-center gap-2">
             <Tooltip>
